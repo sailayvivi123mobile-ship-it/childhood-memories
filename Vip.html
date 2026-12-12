@@ -1,120 +1,128 @@
-
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="my">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
-<title>CHILDHOOD MEMORIES VIP</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f1e8">
+<title>စာမျက်နှာ | Read & Listen</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- min-height:100vh;
- background:radial-gradient(ellipse at top,#302316,#090909 70%);
- color:white;
- font-family:Arial,sans-serif;
- display:flex;
- justify-content:center;
- align-items:center;
- padding:25px;
-}
-.container{
- width:100%;
- max-width:430px;
- text-align:center;
-}
-h1{
- color:#e5bd70;
- font-size:27px;
- letter-spacing:2px;
-}
-.subtitle{
- color:#b9a47c;
- letter-spacing:5px;
- font-size:11px;
- margin-bottom:30px;
-}
-.poster{
- height:170px;
- border:1px solid #806332;
- border-radius:16px;
- display:flex;
- justify-content:center;
- align-items:center;
- font-size:75px;
- background:linear-gradient(135deg,#392b19,#101010);
- margin-bottom:25px;
-}
-.coming{
- padding:22px;
- background:#17130e;
- border:1px solid #70552d;
- border-radius:13px;
- margin-bottom:15px;
-}
-.coming h2{
- color:#e5bd70;
- letter-spacing:3px;
- font-size:19px;
-}
-.coming p{
- color:#aaa;
- font-size:12px;
-}
-.button{
- display:block;
- padding:19px;
- margin:13px 0;
- border-radius:13px;
- text-decoration:none;
- font-weight:bold;
- letter-spacing:2px;
-}
-.vip{
- background:linear-gradient(110deg,#8c672e,#e5bd70);
- color:#111;
-}
-.more{
- background:#191919;
- color:#e5bd70;
- border:1px solid #806332;
-}
+:root{--bg:#f4f1e8;--paper:#fffdf7;--ink:#26352f;--muted:#7b877e;--green:#718b78;--deep:#3d5a49;--line:#e4e5d9;--shadow:0 10px 30px #344b3b12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Myanmar",sans-serif;padding-bottom:112px}
+header{padding:24px 18px 18px;max-width:920px;margin:auto}
+.brand{font-size:12px;letter-spacing:3px;color:var(--green);font-weight:800}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:25px;line-height:1.4;margin:9px 0 5px;font-weight:800}.sub{font-size:13px;color:var(--muted)}
+.searchrow{display:flex;gap:9px;margin-top:20px}
+.searchrow input{min-width:0;flex:1;border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:13px 15px;font-size:14px;outline:none;color:var(--ink)}
+.searchrow button{border:0;border-radius:13px;background:var(--deep);color:white;padding:0 17px;font-weight:700}
+main{max-width:920px;margin:auto;padding:0 18px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:19px 0 13px}.sectionhead h2{font-size:17px;margin:0}.sectionhead span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.book{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:10px;box-shadow:var(--shadow);cursor:pointer;min-width:0}
+.cover{aspect-ratio:3/4;border-radius:11px;background:linear-gradient(145deg,#dce4d8,#aebfae);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#395545;font-size:42px}
+.cover img{width:100%;height:100%;object-fit:cover}.book h3{font-size:14px;margin:10px 2px 4px;line-height:1.5}.book p{font-size:11px;color:var(--muted);margin:0 2px 4px}
+.empty{grid-column:1/-1;text-align:center;padding:34px 15px;color:var(--muted);background:#ffffff80;border-radius:16px;font-size:13px}
+.premium{margin:23px 0;background:#e5eadf;border:1px solid #d6dfd2;border-radius:18px;padding:17px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.premium strong{display:block;font-size:15px}.premium small{color:#68796b;font-size:11px}.premium button{border:0;border-radius:12px;background:var(--deep);color:white;padding:12px 14px;font-weight:700;white-space:nowrap}
+.player{position:fixed;bottom:0;left:0;right:0;background:#fffdf7ed;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:10}
+.playerinner{max-width:920px;margin:auto}.trackrow{display:flex;align-items:center;gap:12px}.play{width:43px;height:43px;border:0;border-radius:50%;background:var(--deep);color:white;font-size:17px;flex:none}
+.track{flex:1;min-width:0}.track b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.track small{font-size:10px;color:var(--muted)}
+.time{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--green);height:3px;margin:7px 0 0}
+.reader{position:fixed;inset:0;background:var(--bg);z-index:30;display:none;flex-direction:column}.reader.open{display:flex}
+.readerhead{height:58px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 17px;border-bottom:1px solid var(--line);background:var(--paper)}
+.readerhead strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.readerhead button{border:0;background:#edf0e8;color:var(--deep);border-radius:10px;padding:9px 11px;font-size:12px;font-weight:700;white-space:nowrap}
+.pagewrap{flex:1;display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden}
+.page{width:min(100%,560px);height:min(75vh,740px);background:var(--paper);border-radius:8px 18px 18px 8px;box-shadow:0 12px 35px #334a3718;padding:clamp(22px,6vw,48px);overflow:auto;line-height:2.05;font-size:15px;touch-action:pan-y;user-select:none}
+.page h2{font-size:20px;line-height:1.6;margin:0 0 18px;color:var(--deep)}.page p{white-space:pre-wrap}
+.readerfoot{display:flex;justify-content:space-between;align-items:center;padding:12px 18px 18px;color:var(--muted);font-size:12px}
+.readerfoot button{border:0;border-radius:12px;background:var(--deep);color:white;padding:11px 16px;font-weight:700}
+.readerfoot button:disabled{opacity:.3}
+.notice{font-size:11px;color:var(--muted);text-align:center;margin:15px 0 4px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.cover{aspect-ratio:4/5}}
 </style>
 </head>
-
 <body>
-<div class="container">
-
-<h1>CHILDHOOD MEMORIES</h1>
-<div class="subtitle">VIP PREMIUM</div>
-
-<div class="poster">🎞️</div>
-
-<div class="coming">
-<h2>COMING SOON</h2>
-<p>PREMIUM CONTENT IS COMING SOON</p>
+<header>
+ <div class="top"><div class="brand">READ • LISTEN • GROW</div><div class="brand">စာမျက်နှာ</div></div>
+ <h1>ဖတ်ရှုခြင်းကမ္ဘာ</h1>
+ <div class="sub">အချိန်တိုင်း၊ နေရာတိုင်းမှာ စာအုပ်တွေနဲ့အတူ</div>
+ <div class="searchrow"><input id="search" type="search" placeholder="စာအုပ်အမည် ရှာဖွေပါ..." aria-label="စာအုပ်ရှာရန်"><button id="searchBtn">ရှာရန်</button></div>
+</header>
+<main>
+ <div class="sectionhead"><h2>📚 ဖတ်ရှုရန် စာအုပ်များ</h2><span id="count">0 အုပ်</span></div>
+ <section class="grid" id="books"></section>
+ <section class="premium"><div><strong>🎧 Premium နားဆင်ရန်</strong><small>အသံဖြင့် အနှစ်ချုပ်များကို နားထောင်ပါ</small></div><button id="premiumBtn">နားဆင်မယ်</button></section>
+ <div class="sectionhead"><h2>နောက်ထပ် ဖတ်သင့်သော စာအုပ်များ</h2><span>ရွေးချယ်ထားသည်</span></div>
+ <section class="grid" id="moreBooks"></section>
+ <p class="notice">စာအုပ်အကြောင်းအရာများကို တဖြည်းဖြည်း ထပ်မံတင်ဆက်ပေးသွားပါမည်။</p>
+</main>
+<div class="player"><div class="playerinner">
+ <div class="trackrow"><button class="play" id="play" aria-label="Play or pause">▶</button><div class="track"><b id="trackTitle">အသံဖိုင် မရွေးရသေးပါ</b><small id="trackSub">စာအုပ်တစ်အုပ်ကို ရွေးပြီး နားဆင်နိုင်ပါတယ်</small></div><span class="time" id="clock">0:00</span></div>
+ <input id="progress" type="range" min="0" max="100" value="0" aria-label="Audio progress">
+</div></div>
+<div class="reader" id="reader">
+ <div class="readerhead"><button id="closeReader">← ပြန်ထွက်</button><strong id="readerTitle">စာအုပ်</strong><button id="readAudio">▶ နားဆင်</button></div>
+ <div class="pagewrap"><article class="page" id="page"><h2>စာအုပ်အကြောင်း</h2><p>စာမျက်နှာကို ဘေးတိုက်ဆွဲပြီး ဖတ်ရှုနိုင်ပါတယ်။</p></article></div>
+ <div class="readerfoot"><button id="prev">← ယခင်</button><span id="pageNum">1 / 1</span><button id="next">နောက် →</button></div>
 </div>
-
-<a class="button vip" id="vip" href="#">
-♛ VIP JOIN
-</a>
-
-<a class="button more" id="more" href="#">
-▦ MORE
-</a>
-
-</div>
-
+<audio id="audio" preload="metadata"></audio>
 <script>
-// ကိုယ်ကြိုက်တဲ့ Link တွေ ဒီမှာပြောင်းပါ
-const VIP_LINK = "https://t.me/";
-const MORE_LINK = "https://t.me/";
-
-document.getElementById("vip").href = VIP_LINK;
-document.getElementById("more").href = MORE_LINK;
+// စာအုပ်အသစ်ထည့်ရန် ဒီစာရင်းထဲမှာ object အသစ်တစ်ခု ထပ်ထည့်ပါ။
+const BOOKS = [
+ {title:"စာအုပ်အသစ်",author:"အနှစ်ချုပ် ၂၀–၃၀ မိနစ်",cover:"",pages:[
+  "ဒီနေရာမှာ စာအုပ်အနှစ်ချုပ်ရဲ့ ပထမစာမျက်နှာကို ထည့်ပါ။",
+  "ဒုတိယစာမျက်နှာစာသားကို ဒီနေရာမှာ ထည့်ပါ။"
+ ],audio:""}
+];
+// cover နဲ့ audio မှာ GitHub ထဲတင်ထားတဲ့ ဖိုင်လမ်းကြောင်း ထည့်ပါ။ ဥပမာ images/book1.jpg နဲ့ audio/book1.mp3
+const $=id=>document.getElementById(id);
+const audio=$("audio");
+let activeBook=null,pageIndex=0;
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function card(b){return '<article class="book" data-id="'+BOOKS.indexOf(b)+'"><div class="cover">'+(b.cover?'<img src="'+esc(b.cover)+'" alt="">':'📖')+'</div><h3>'+esc(b.title)+'</h3><p>'+esc(b.author||"စာအုပ်အနှစ်ချုပ်")+'</p></article>'}
+function render(list=BOOKS){
+ $("count").textContent=list.length+" အုပ်";
+ $("books").innerHTML=list.length?list.map(card).join(""):'<div class="empty">ရှာဖွေမှုနဲ့ ကိုက်ညီတဲ့ စာအုပ် မတွေ့ပါ။</div>';
+ $("moreBooks").innerHTML=BOOKS.length?BOOKS.slice(0,4).map(card).join(""):'<div class="empty">စာအုပ်များ မကြာမီ ထည့်သွင်းပေးပါမည်။</div>';
+ document.querySelectorAll("[data-id]").forEach(el=>el.addEventListener("click",()=>openBook(BOOKS[Number(el.dataset.id)])));
+}
+function openBook(b){activeBook=b;pageIndex=0;$("reader").classList.add("open");$("readerTitle").textContent=b.title;showPage();if(b.audio)loadAudio(b)}
+function showPage(){
+ const pages=activeBook.pages||[];
+ $("page").innerHTML='<h2>'+esc(activeBook.title)+'</h2><p>'+esc(pages[pageIndex]||"")+'</p>';
+ $("pageNum").textContent=(pageIndex+1)+" / "+pages.length;
+ $("prev").disabled=pageIndex===0;$("next").disabled=pageIndex>=pages.length-1;
+ $("page").scrollTop=0;
+}
+function turn(n){if(!activeBook)return;pageIndex=Math.max(0,Math.min((activeBook.pages||[]).length-1,pageIndex+n));showPage()}
+$("prev").onclick=()=>turn(-1);$("next").onclick=()=>turn(1);$("closeReader").onclick=()=>$("reader").classList.remove("open");
+let startX=0;
+$("page").addEventListener("touchstart",e=>{startX=e.changedTouches[0].clientX},{passive:true});
+$("page").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>55)turn(dx<0?1:-1)},{passive:true});
+function loadAudio(b){
+ if(!b.audio){$("trackTitle").textContent=b.title;$("trackSub").textContent="အသံဖိုင် မထည့်ရသေးပါ";return}
+ audio.src=b.audio;$("trackTitle").textContent=b.title;$("trackSub").textContent="စာအုပ်အနှစ်ချုပ် အသံ";audio.load();
+}
+$("play").onclick=()=>{
+ if(!audio.src&&activeBook?.audio)loadAudio(activeBook);
+ if(!audio.src){$("trackSub").textContent="နားဆင်ရန် စာအုပ်နဲ့ အသံဖိုင်ကို အရင်ထည့်ပါ";return}
+ if(audio.paused)audio.play();else audio.pause();
+};
+$("readAudio").onclick=()=>{if(activeBook?.audio){loadAudio(activeBook);audio.play()}else{$("trackSub").textContent="ဒီစာအုပ်အတွက် အသံဖိုင် မထည့်ရသေးပါ"}};
+$("premiumBtn").onclick=()=>{
+ const first=BOOKS.find(b=>b.audio);
+ if(first){activeBook=first;loadAudio(first);audio.play()}
+ else $("trackSub").textContent="နားဆင်ရန် အသံဖိုင် မကြာမီ ထည့်သွင်းပေးပါမည်";
+};
+audio.onplay=()=>$("play").textContent="Ⅱ";
+audio.onpause=()=>$("play").textContent="▶";
+audio.ontimeupdate=()=>{const d=audio.duration||0;$("progress").value=d?audio.currentTime/d*100:0;$("clock").textContent=fmt(audio.currentTime)};
+$("progress").oninput=e=>{if(audio.duration)audio.currentTime=audio.duration*e.target.value/100};
+function fmt(s){return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")}
+function search(){const q=$("search").value.trim().toLowerCase();render(BOOKS.filter(b=>(b.title+" "+(b.author||"")).toLowerCase().includes(q)))}
+$("searchBtn").onclick=search;$("search").addEventListener("keydown",e=>{if(e.key==="Enter")search()});
+render();
 </script>
-
 </body>
-</html>
+</htmlactiveBookctiveBook
