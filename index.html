@@ -1,107 +1,125 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="my">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CHILDHOOD MEMORIES</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #090909;
-      color: white;
-      font-family: Arial, sans-serif;
-    }
-    header {
-      padding: 22px;
-      background: #111;
-      border-bottom: 1px solid #333;
-      text-align: center;
-    }
-    header h2 {
-      letter-spacing: 3px;
-      margin: 0;
-    }
-    nav {
-      padding: 18px;
-      text-align: center;
-    }
-    nav a {
-      color: #aaa;
-      text-decoration: none;
-      margin: 10px;
-    }
-    .hero {
-      padding: 80px 20px;
-      text-align: center;
-      background: #171717;
-    }
-    .hero h1 {
-      font-size: 36px;
-      letter-spacing: 3px;
-    }
-    .hero p { color: #aaa; }
-    .section {
-      padding: 30px 20px;
-      text-align: center;
-    }
-    .categories {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-    }
-    .category {
-      background: #1c1c1c;
-      border: 1px solid #333;
-      padding: 22px;
-      width: 140px;
-      border-radius: 8px;
-    }
-    footer {
-      padding: 25px;
-      text-align: center;
-      color: #777;
-      border-top: 1px solid #333;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>စာအုပ်ကမ္ဘာ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f4ed;color:#26352e;font-family:Arial,sans-serif}
+header{padding:28px 20px;background:#e5ede4}
+header h1{margin:0;font-size:26px}
+header p{color:#68786d}
+main{max-width:850px;margin:auto;padding:18px}
+input{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;font-size:16px}
+h2{font-size:20px;margin-top:26px}
+.books{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.book{background:white;border:1px solid #e5e5dd;border-radius:15px;padding:13px;cursor:pointer}
+.cover{height:130px;background:#e8eee5;border-radius:10px;display:grid;place-items:center;font-size:48px}
+.book h3{font-size:15px;margin-bottom:5px}
+.book p{font-size:12px;color:#778078}
+button{border:0;background:#527763;color:white;padding:12px 17px;border-radius:10px;font-size:14px}
+.listen{background:#e5ede4;padding:20px;border-radius:15px;margin-top:25px}
+#reader{display:none;position:fixed;inset:0;background:#f5f4ed;padding:20px;z-index:5;overflow:auto}
+.page{background:white;padding:25px;border-radius:15px;min-height:55vh;line-height:2;font-size:17px;white-space:pre-wrap;margin:20px 0}
+.controls{display:flex;gap:10px}
+.controls button{flex:1}
+.player{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #ddd;padding:12px;display:flex;gap:12px;align-items:center}
+.player input{padding:0}
+.player div{flex:1}
+footer{height:85px}
+@media(min-width:650px){.books{grid-template-columns:repeat(3,1fr)}}
+</style>
 </head>
 <body>
-  <header>
-    <h2>CHILDHOOD MEMORIES</h2>
-  </header>
-
-  <nav>
-    <a href="#">Home</a>
-    <a href="#movies">Movies</a>
-    <a href="#categories">Categories</a>
-  </nav>
-
-  <section class="hero">
-    <h1>RELIVE YOUR MEMORIES</h1>
-    <p>Your favourite movies and series in one place.</p>
-  </section>
-
-  <section class="section" id="categories">
-    <h2>Categories</h2>
-    <div class="categories">
-      <div class="category">Movies</div>
-      <div class="category">Cartoons</div>
-      <div class="category">K-Drama</div>
-      <div class="category">Action</div>
-      <div class="category">Series</div>
-    </div>
-  </section>
-
-  <section class="section" id="movies">
-    <h2>Latest Videos</h2>
-    <p>Coming Soon...</p>
-  </section>
-
-  <footer>
-    © 2026 CHILDHOOD MEMORIES
-  </footer>
+<header>
+<h1>📚 စာအုပ်ကမ္ဘာ</h1>
+<p>စာဖတ်ခြင်းက အတွေးအခေါ်တွေကို ပြောင်းလဲစေတယ်။</p>
+</header>
+<main>
+<input id="search" placeholder="စာအုပ်အမည် ရှာရန်..." oninput="render()">
+<h2>📖 စာအုပ်များ</h2>
+<div class="books" id="books"></div>
+<section class="listen">
+<h2>🎧 နားဆင်မယ်</h2>
+<p>စာအုပ်များကို အသံဖြင့် နားဆင်နိုင်မည့်နေရာ။</p>
+<button onclick="playAudio()">နားဆင်ရန်</button>
+</section>
+<footer></footer>
+</main>
+<div id="reader">
+<button onclick="closeBook()">✕ ပိတ်မယ်</button>
+<h2 id="bookTitle"></h2>
+<div class="page" id="page"></div>
+<p id="pageNum"></p>
+<div class="controls">
+<button onclick="change(-1)">← နောက်ပြန်</button>
+<button onclick="change(1)">ရှေ့သို့ →</button>
+</div>
+</div>
+<div class="player">
+<button onclick="playAudio()" id="play">▶</button>
+<div>
+<strong id="audioTitle">အသံစာအုပ်</strong>
+<input type="range" id="progress" min="0" max="100" value="0" oninput="seek(this.value)">
+</div>
+</div>
+<script>
+const BOOKS=[
+{title:"နမူနာ စာအုပ်",author:"စာရေးသူ",icon:"📘",pages:[
+"စာအုပ်ကမ္ဘာမှ ကြိုဆိုပါတယ်။ ဒီနေရာမှာ စာအုပ်ရဲ့ ပထမစာမျက်နှာကို ဖတ်ရှုနိုင်ပါတယ်။",
+"ဒီနေရာမှာ ဒုတိယစာမျက်နှာကို ရေးနိုင်ပါတယ်။",
+"စာအုပ်ရဲ့ နောက်ဆုံးစာမျက်နှာပါ။"
+],audio:""},
+{title:"ဘဝအတွက် အတွေးအခေါ်များ",author:"စာအုပ်အကျဉ်းချုပ်",icon:"🌱",pages:[
+"အောင်မြင်မှုဆိုတာ တစ်နေ့တည်းနဲ့ ရလာတာ မဟုတ်ပါဘူး။ နေ့စဉ်လေ့လာမှုနဲ့ ကြိုးစားမှုတွေကနေ တည်ဆောက်လာတာပါ။",
+"အမှားတွေကနေ သင်ယူပါ။ အသစ်အသစ်တွေကို လေ့လာဖို့ မကြောက်ပါနဲ့။"
+],audio:""}
+];
+let current=null,index=0;
+const audio=new Audio();
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+document.getElementById("books").innerHTML=BOOKS.map((b,i)=>({b,i})).filter(x=>(x.b.title+x.b.author).toLowerCase().includes(q)).map(x=>`
+<div class="book" onclick="openBook(${x.i})">
+<div class="cover">${x.b.icon}</div>
+<h3>${x.b.title}</h3><p>${x.b.author}</p>
+</div>`).join("")||"စာအုပ်မတွေ့ပါ။";
+}
+function openBook(i){
+current=BOOKS[i];index=0;
+document.getElementById("reader").style.display="block";
+document.getElementById("bookTitle").textContent=current.title;
+showPage();
+}
+function showPage(){
+document.getElementById("page").textContent=current.pages[index];
+document.getElementById("pageNum").textContent=`စာမျက်နှာ ${index+1} / ${current.pages.length}`;
+}
+function change(n){
+index=Math.max(0,Math.min(current.pages.length-1,index+n));showPage();
+}
+function closeBook(){document.getElementById("reader").style.display="none"}
+function playAudio(){
+if(!audio.src){
+if(!current||!current.audio){document.getElementById("audioTitle").textContent="အသံဖိုင် မထည့်ရသေးပါ";return}
+audio.src=current.audio;
+}
+if(audio.paused){audio.play();document.getElementById("play").textContent="Ⅱ"}
+else{audio.pause();document.getElementById("play").textContent="▶"}
+}
+function seek(v){if(audio.duration)audio.currentTime=audio.duration*v/100}
+audio.addEventListener("timeupdate",()=>{
+if(audio.duration)document.getElementById("progress").value=audio.currentTime/audio.duration*100;
+});
+audio.addEventListener("ended",()=>document.getElementById("play").textContent="▶");
+let start=0;
+document.getElementById("page").addEventListener("touchstart",e=>start=e.touches[0].clientX);
+document.getElementById("page").addEventListener("touchend",e=>{
+let d=e.changedTouches[0].clientX-start;if(Math.abs(d)>60)change(d<0?1:-1);
+});
+render();
+</script>
 </body>
 </html>
-
